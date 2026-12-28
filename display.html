@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript Display & Popup Practice</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      line-height: 1.6;
+    }
+    button {
+      display: block;
+      margin: 10px 0;
+      padding: 10px 15px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #output-box {
+      margin-top: 20px;
+      padding: 15px;
+      border: 2px solid #4b2828;
+      background-color: #f4f4f4;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>JavaScript Display & Popup Practice</h2>
+  <p>Click each button to test a different method (press <strong>F12</strong> to view the Console):</p>
+
+  <!-- Buttons to trigger each function -->
+  <button onclick="testConsole()">1. Test console.log()</button>
+  <button onclick="testInnerHTML()">2. Test innerHTML / textContent</button>
+  <button onclick="testAlert()">3. Test alert()</button>
+  <button onclick="testConfirm()">4. Test confirm()</button>
+  <button onclick="testPrompt()">5. Test prompt()</button>
+  <button onclick="testDocumentWrite()">6. Test document.write() (Warning: Overwrites page!)</button>
+
+  <!-- Area where innerHTML will display results -->
+  <div id="output-box">Webpage Output will appear here...</div>
+
+  <script>
+    // 1. console.log() - Outputs to the Browser Developer Console
+    function testConsole() {
+      console.log("Hello! This message is inside the console.");
+      console.log("Math calculation: 25 * 4 =", 25 * 4);
+      alert("Check your browser console (Press F12 -> Console tab)!");
+    }
+
+    // 2. innerHTML / textContent - Updates content directly on the webpage
+    function testInnerHTML() {
+      const box = document.getElementById("output-box");
+      box.innerHTML = "Updated using <span style='color: blue;'>innerHTML</span> at " + new Date().toLocaleTimeString();
+    }
+
+    // 3. alert() - Shows a simple popup notification
+    function testAlert() {
+      alert("This is an alert() box! Click OK to continue.");
+    }
+
+    // 4. confirm() - Asks for Yes (true) or No (false)
+    function testConfirm() {
+      const userChoice = confirm("Do you want to proceed?");
+      const box = document.getElementById("output-box");
+
+      if (userChoice) {
+        box.textContent = "confirm() result: You clicked OK (true)!";
+      } else {
+        box.textContent = "confirm() result: You clicked Cancel (false).";
+      }
+    }
+
+    // 5. prompt() - Captures text input from the user
+    function testPrompt() {
+      const userName = prompt("What is your name?", "Guest");
+      const box = document.getElementById("output-box");
+
+      if (userName !== null && userName.trim() !== "") {
+        box.textContent = "prompt() result: Hello, " + userName + "!";
+      } else {
+        box.textContent = "prompt() result: You canceled or left it blank.";
+      }
+    }
+
+    // 6. document.write() - Overwrites the entire HTML document if called after page load
+    function testDocumentWrite() {
+      document.write("<h1>Page Overwritten!</h1><p>document.write() wiped the previous HTML. Refresh the page (F5) to go back.</p>");
+    }
+  </script>
+
+</body>
+</html>

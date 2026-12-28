@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <title>People Desk | Account manager</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./index.html" aria-label="People Desk home">
+          <span class="brand-mark" aria-hidden="true">P</span>
+          <span>People Desk</span>
+        </a>
+        <span class="topbar-note">A simpler way to manage your people</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">ACCOUNT DIRECTORY</p>
+          <h1 id="page-title">People, organized.</h1>
+          <p class="intro-copy">Create and manage account details, all in one place.</p>
+        </div>
+        <div class="intro-decoration" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+      </section>
+
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+      <div class="content-grid">
+        <section class="panel form-panel" aria-labelledby="form-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">YOUR DETAILS</p>
+              <h2 id="form-title">Create an account</h2>
+            </div>
+            <span class="step-badge" aria-hidden="true">01</span>
+          </div>
+
+          <form id="user-form" novalidate>
+            <label for="firstName">First name</label>
+            <input
+              id="firstName"
+              name="firstName"
+              type="text"
+              autocomplete="given-name"
+              maxlength="50"
+              placeholder="e.g. Alex"
+              required
+            />
+
+            <label for="lastName">Last name</label>
+            <input
+              id="lastName"
+              name="lastName"
+              type="text"
+              autocomplete="family-name"
+              maxlength="50"
+              placeholder="e.g. Morgan"
+              required
+            />
+
+            <label for="emailId">Email address</label>
+            <input
+              id="emailId"
+              name="emailId"
+              type="email"
+              autocomplete="email"
+              maxlength="254"
+              placeholder="alex@example.com"
+              required
+            />
+
+            <label for="password">Password</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="new-password"
+              minlength="8"
+              maxlength="128"
+              placeholder="At least 8 characters"
+              required
+            />
+            <p id="password-hint" class="field-hint">Use 8 or more characters.</p>
+
+            <div class="form-actions">
+              <button id="submit-button" class="button button-primary" type="submit">
+                Create account
+              </button>
+              <button id="cancel-edit" class="button button-quiet" type="button" hidden>
+                Cancel
+              </button>
+            </div>
+          </form>
+          <p class="privacy-note">
+            Your password is securely hashed and never shown in the directory.
+          </p>
+        </section>
+
+        <section class="panel directory-panel" aria-labelledby="directory-title">
+          <div class="panel-heading directory-heading">
+            <div>
+              <p class="eyebrow">DIRECTORY</p>
+              <h2 id="directory-title">Accounts</h2>
+            </div>
+            <span id="user-count" class="count-badge">0 people</span>
+          </div>
+          <div id="user-list" class="user-list" aria-live="polite">
+            <p class="empty-state">Loading accounts…</p>
+          </div>
+        </section>
+      </div>
+      <footer>People Desk <span aria-hidden="true">·</span> Your data, handled with care</footer>
+    </main>
+  </body>
+</html>
