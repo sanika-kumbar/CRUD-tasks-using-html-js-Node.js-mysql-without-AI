@@ -37,6 +37,7 @@ People Desk is a single-page account directory built with HTML, CSS, browser Jav
 | `package.json` | Project metadata, dependencies, and npm scripts |
 | `DATABASE.md` | Database schema, SQL query, and operator walkthrough |
 | `INTERVIEW_QA.md` | Full-stack CRUD interview questions and answers |
+| `CODING_STANDARDS.md` | Naming conventions and coding standards across common languages |
 
 ## Installation and setup
 
@@ -355,3 +356,4 @@ If `http://localhost:3000` refuses the connection, verify that `node server.js` 
 
 - [Database guide](./DATABASE.md): schema, column constraints, CRUD SQL, parameter binding, and SQL operators.
 - [Full-stack interview questions and answers](./INTERVIEW_QA.md): how to explain this implementation and common CRUD topics.
+- [Naming conventions and coding standards](./CODING_STANDARDS.md): naming, case sensitivity, typing concepts, and practical standards.
